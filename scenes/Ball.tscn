@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://de78u6sepvyir"]
+
+[ext_resource type="Texture2D" uid="uid://6sxitronv08r" path="res://sprites/ball.png" id="1_d73vv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pa54t"]
+radius = 16.0
+
+[node name="Ball" type="Area2D" unique_id=407801988]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2108744407]
+texture_filter = 1
+texture = ExtResource("1_d73vv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1653167865]
+shape = SubResource("CircleShape2D_pa54t")
