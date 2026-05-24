@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d4j7xe1qi3tfu" path="res://scenes/Paddle.tscn" id="1_wbfu4"]
 [ext_resource type="PackedScene" uid="uid://de78u6sepvyir" path="res://scenes/Ball.tscn" id="2_xkndl"]
 [ext_resource type="Texture2D" uid="uid://du1q6elwj4w1r" path="res://sprites/divider.png" id="3_cpr0p"]
+[ext_resource type="PackedScene" uid="uid://drmt7ytwtyjb4" path="res://scenes/Border.tscn" id="4_78awf"]
 
 [node name="Game" type="Node2D" unique_id=1691767012]
 
@@ -65,3 +66,24 @@ offset_bottom = 67.0
 theme_override_font_sizes/font_size = 48
 text = "0"
 horizontal_alignment = 1
+
+[node name="Borders" type="Node2D" parent="." unique_id=42304717]
+
+[node name="Border" parent="Borders" unique_id=2144204685 instance=ExtResource("4_78awf")]
+position = Vector2(1172, 325)
+rotation = 3.1415927
+scale = Vector2(2, 40)
+
+[node name="Border2" parent="Borders" unique_id=1209465324 instance=ExtResource("4_78awf")]
+position = Vector2(-20, 325)
+scale = Vector2(2, 40)
+
+[node name="Border3" parent="Borders" unique_id=1436377898 instance=ExtResource("4_78awf")]
+position = Vector2(576, -20)
+rotation = 1.5707964
+scale = Vector2(2, 60)
+
+[node name="Border4" parent="Borders" unique_id=1277163451 instance=ExtResource("4_78awf")]
+position = Vector2(576, 668)
+rotation = 4.712389
+scale = Vector2(2, 60)

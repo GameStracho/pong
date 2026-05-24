@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://drmt7ytwtyjb4"]
+
+[sub_resource type="GDScript" id="GDScript_81m1k"]
+script/source = "extends Area2D
+
+var normal: Vector2 = Vector2(0, 1)
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	normal = normal.rotated(rotation)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ojufs"]
+
+[node name="Border" type="Area2D" unique_id=1582850563]
+script = SubResource("GDScript_81m1k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1693527968]
+shape = SubResource("RectangleShape2D_ojufs")
+debug_color = Color(0.6273562, 0.34901842, 1, 0.41960785)

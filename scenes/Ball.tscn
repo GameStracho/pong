@@ -2,10 +2,33 @@
 
 [ext_resource type="Texture2D" uid="uid://6sxitronv08r" path="res://sprites/ball.png" id="1_d73vv"]
 
+[sub_resource type="GDScript" id="GDScript_d73vv"]
+script/source = "extends Area2D
+
+const SPEED: int = 500
+var direction: Vector2 = Vector2(1, randf_range(-0.5, 0.5))
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	if (randi() % 2):
+		direction.x *= -1
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	position += direction * delta * SPEED
+
+func _on_area_entered(area: Area2D) -> void:
+	var normal = area.get(\"normal\")
+
+	if (normal):
+		direction = direction.reflect(normal)
+"
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_pa54t"]
 radius = 16.0
 
-[node name="Ball" type="Area2D" unique_id=407801988]
+[node name="Ball" type="Area2D" unique_id=1963737493]
+script = SubResource("GDScript_d73vv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2108744407]
 texture_filter = 1
@@ -13,3 +36,5 @@ texture = ExtResource("1_d73vv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1653167865]
 shape = SubResource("CircleShape2D_pa54t")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
