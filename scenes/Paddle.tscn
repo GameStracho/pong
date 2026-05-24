@@ -2,10 +2,32 @@
 
 [ext_resource type="Texture2D" uid="uid://2xqvy8qp748y" path="res://sprites/paddle.png" id="1_ry5ju"]
 
+[sub_resource type="GDScript" id="GDScript_ry5ju"]
+script/source = "extends Area2D
+
+const SPEED: int = 500
+var normal: Vector2 = Vector2(0, 1)
+@export var isLeftPaddle: bool = true
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	normal = normal.rotated(rotation)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if ((isLeftPaddle && Input.is_action_pressed(\"up\")) || (!isLeftPaddle && Input.is_action_pressed(\"ui_up\"))):
+		position.y -= SPEED * delta
+		
+	if ((isLeftPaddle && Input.is_action_pressed(\"down\")) || (!isLeftPaddle && Input.is_action_pressed(\"ui_down\"))):
+		position.y += SPEED * delta
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rjhxm"]
 size = Vector2(8, 32)
 
 [node name="Paddle" type="Area2D" unique_id=713493025]
+script = SubResource("GDScript_ry5ju")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1522513266]
 texture_filter = 1

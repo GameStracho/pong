@@ -39,11 +39,12 @@ position = Vector2(576, 68)
 scale = Vector2(2, 2)
 texture = ExtResource("3_cpr0p")
 
-[node name="Paddle" parent="." unique_id=997903372 instance=ExtResource("1_wbfu4")]
+[node name="RightPaddle" parent="." unique_id=997903372 instance=ExtResource("1_wbfu4")]
 position = Vector2(1136.0001, 324)
 scale = Vector2(4, 4)
+isLeftPaddle = false
 
-[node name="Paddle2" parent="." unique_id=402810609 instance=ExtResource("1_wbfu4")]
+[node name="LeftPaddle" parent="." unique_id=402810609 instance=ExtResource("1_wbfu4")]
 position = Vector2(16, 324)
 scale = Vector2(4, 4)
 
