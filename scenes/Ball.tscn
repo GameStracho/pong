@@ -14,9 +14,11 @@ func _ready() -> void:
 	initialPosition = position
 	reset()
 
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	position += direction * delta * SPEED
+
 
 func reset() -> void:
 	position = initialPosition
@@ -24,6 +26,7 @@ func reset() -> void:
 	
 	if (randi() % 2):
 		direction.x *= -1
+
 
 func _on_area_entered(area: Area2D) -> void:
 	var normal = area.get(\"normal\")

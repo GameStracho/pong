@@ -6,12 +6,22 @@
 script/source = "extends Area2D
 
 const SPEED: int = 500
-var normal: Vector2 = Vector2(0, 1)
 @export var isLeftPaddle: bool = true
+
+var normal: Vector2 = Vector2.UP
+var height: float = 0
+var windowHeight: float = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	normal = normal.rotated(rotation)
+
+	var shape = $CollisionShape2D.shape as RectangleShape2D
+
+	if (shape):
+		height = shape.size.y * scale.y
+
+	windowHeight = get_viewport_rect().size.y
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -21,6 +31,12 @@ func _process(delta: float) -> void:
 		
 	if ((isLeftPaddle && Input.is_action_pressed(\"down\")) || (!isLeftPaddle && Input.is_action_pressed(\"ui_down\"))):
 		position.y += SPEED * delta
+
+	position.y = clamp(position.y, height / 2, windowHeight - height / 2)
+
+
+func _on_area_entered(area: Area2D) -> void:
+	pass
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rjhxm"]
@@ -35,3 +51,5 @@ texture = ExtResource("1_ry5ju")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371181974]
 shape = SubResource("RectangleShape2D_rjhxm")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
