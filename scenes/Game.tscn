@@ -22,18 +22,18 @@ func _process(_delta: float) -> void:
 
 
 func _on_border_left_area_entered(_area: Area2D) -> void:
-	var label = get_node(\"ScoreLeft\") as Label
-	scoreLeft += 1
-	label.text = str(scoreLeft)
+	var label = get_node(\"ScoreRight\") as Label
+	scoreRight += 1
+	label.text = str(scoreRight)
 
 	var ball = get_node(\"Ball\")
 	ball.reset()
 
 
 func _on_border_right_area_entered(_area: Area2D) -> void:
-	var label = get_node(\"ScoreRight\") as Label
-	scoreRight += 1
-	label.text = str(scoreRight)
+	var label = get_node(\"ScoreLeft\") as Label
+	scoreLeft += 1
+	label.text = str(scoreLeft)
 
 	var ball = get_node(\"Ball\")
 	ball.reset()
