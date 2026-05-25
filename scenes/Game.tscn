@@ -26,11 +26,17 @@ func _on_border_left_area_entered(_area: Area2D) -> void:
 	scoreLeft += 1
 	label.text = str(scoreLeft)
 
+	var ball = get_node(\"Ball\")
+	ball.reset()
+
 
 func _on_border_right_area_entered(_area: Area2D) -> void:
 	var label = get_node(\"ScoreRight\") as Label
 	scoreRight += 1
 	label.text = str(scoreRight)
+
+	var ball = get_node(\"Ball\")
+	ball.reset()
 "
 
 [node name="Game" type="Node2D" unique_id=1691767012]
