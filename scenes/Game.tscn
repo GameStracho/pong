@@ -90,16 +90,17 @@ position = Vector2(576, 324)
 offset_left = 288.0
 offset_right = 328.0
 offset_bottom = 67.0
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 64
 text = "0"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ScoreRight" type="Label" parent="." unique_id=651951403]
 texture_filter = 1
 offset_left = 864.0
 offset_right = 904.0
 offset_bottom = 67.0
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 64
 text = "0"
 horizontal_alignment = 1
 

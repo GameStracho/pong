@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Pong"
-run/main_scene="uid://da8nnse7hu2wu"
+run/main_scene="uid://b61yo3li5q05y"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[gui]
+
+theme/custom_font="uid://dipyxqd8ffrk0"
 
 [input]
 
