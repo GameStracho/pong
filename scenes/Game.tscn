@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://du1q6elwj4w1r" path="res://sprites/divider.png" id="3_cpr0p"]
 [ext_resource type="PackedScene" uid="uid://drmt7ytwtyjb4" path="res://scenes/Border.tscn" id="4_78awf"]
 [ext_resource type="AudioStream" uid="uid://ca1gxxm15ai3i" path="res://sounds/scoreUp.wav" id="5_kiw3p"]
+[ext_resource type="PackedScene" uid="uid://00pjqr2e4cv0" path="res://scenes/PauseMenu.tscn" id="6_aug50"]
 
 [sub_resource type="GDScript" id="GDScript_78awf"]
 script/source = "extends Node2D
@@ -45,6 +46,13 @@ func _on_border_right_area_entered(_area: Area2D) -> void:
 
 [node name="Game" type="Node2D" unique_id=1691767012]
 script = SubResource("GDScript_78awf")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=58088362]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1564620943 instance=ExtResource("6_aug50")]
+visible = false
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
 [node name="Dividers" type="Node2D" parent="." unique_id=1708010425]
 

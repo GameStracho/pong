@@ -16,22 +16,22 @@ func _process(delta: float) -> void:
 	pass
 
 
-func _play_button_sound() -> void:
+func play_button_sound() -> void:
 	clickSFX.play()
 	await get_tree().create_timer(0.1).timeout # wait 100 ms
 
 
 func _on_start_button_pressed() -> void:
-	await _play_button_sound()
+	await play_button_sound()
 	get_tree().change_scene_to_file(\"res://scenes/Game.tscn\")
 
 
 func _on_options_button_pressed() -> void:
-	await _play_button_sound()
+	await play_button_sound()
 
 
 func _on_exit_button_pressed() -> void:
-	await _play_button_sound()
+	await play_button_sound()
 	get_tree().quit()
 "
 
