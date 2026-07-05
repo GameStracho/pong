@@ -5,6 +5,7 @@
 [sub_resource type="GDScript" id="GDScript_cuw72"]
 script/source = "extends Control
 @onready var clickSFX: AudioStreamPlayer2D = $ClickSFX
+@onready var resumeButton: Button = $VBoxContainer/ResumeButton
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,6 +18,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed(\"pause\"):
 		get_tree().paused = !get_tree().paused
 		visible = get_tree().paused
+		resumeButton.grab_focus()
 
 
 func play_button_sound() -> void:
@@ -63,7 +65,7 @@ corner_radius_bottom_left = 20
 shadow_size = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5w6ei"]
-bg_color = Color(0.72464263, 0.72464263, 0.7246423, 1)
+bg_color = Color(0.7254902, 0.7254902, 0.7254902, 0.49803922)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -109,36 +111,42 @@ theme_override_constants/separation = 20
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0.6392157, 0.6392157, 0.6392157, 1)
+theme_override_colors/font_focus_color = Color(0.27450982, 0.27450982, 0.27450982, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0.27450982, 0.27450982, 0.27450982, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_jvnd5")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_g4jo0")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5w6ei")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5w6ei")
 text = "Resume"
 
 [node name="RestartButton" type="Button" parent="VBoxContainer" unique_id=792581942]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0.6392157, 0.6392157, 0.6392157, 1)
+theme_override_colors/font_focus_color = Color(0.27450982, 0.27450982, 0.27450982, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0.27450982, 0.27450982, 0.27450982, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_jvnd5")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_g4jo0")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5w6ei")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5w6ei")
 text = "Restart"
 
 [node name="MenuButton" type="Button" parent="VBoxContainer" unique_id=1129940818]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0.6392157, 0.6392157, 0.6392157, 1)
+theme_override_colors/font_focus_color = Color(0.27450982, 0.27450982, 0.27450982, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0.27450982, 0.27450982, 0.27450982, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_jvnd5")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_g4jo0")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5w6ei")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5w6ei")
 text = "Menu"
 
 [node name="ClickSFX" type="AudioStreamPlayer2D" parent="." unique_id=1607760733]
