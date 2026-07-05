@@ -4,12 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://de78u6sepvyir" path="res://scenes/Ball.tscn" id="2_xkndl"]
 [ext_resource type="Texture2D" uid="uid://du1q6elwj4w1r" path="res://sprites/divider.png" id="3_cpr0p"]
 [ext_resource type="PackedScene" uid="uid://drmt7ytwtyjb4" path="res://scenes/Border.tscn" id="4_78awf"]
+[ext_resource type="AudioStream" uid="uid://ca1gxxm15ai3i" path="res://sounds/scoreUp.wav" id="5_kiw3p"]
 
 [sub_resource type="GDScript" id="GDScript_78awf"]
 script/source = "extends Node2D
 
 var scoreLeft: int = 0
 var scoreRight: int = 0
+@onready var scoreSFX: AudioStreamPlayer2D = $SFX/Score
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,6 +27,7 @@ func _on_border_left_area_entered(_area: Area2D) -> void:
 	var label = get_node(\"ScoreRight\") as Label
 	scoreRight += 1
 	label.text = str(scoreRight)
+	scoreSFX.play()
 
 	var ball = get_node(\"Ball\")
 	ball.reset()
@@ -34,6 +37,7 @@ func _on_border_right_area_entered(_area: Area2D) -> void:
 	var label = get_node(\"ScoreLeft\") as Label
 	scoreLeft += 1
 	label.text = str(scoreLeft)
+	scoreSFX.play()
 
 	var ball = get_node(\"Ball\")
 	ball.reset()
@@ -90,6 +94,9 @@ position = Vector2(576, 324)
 offset_left = 288.0
 offset_right = 328.0
 offset_bottom = 67.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 64
 text = "0"
 horizontal_alignment = 1
@@ -100,6 +107,9 @@ texture_filter = 1
 offset_left = 864.0
 offset_right = 904.0
 offset_bottom = 67.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 64
 text = "0"
 horizontal_alignment = 1
@@ -124,6 +134,12 @@ scale = Vector2(2, 57.5)
 position = Vector2(576, 668)
 rotation = 4.712389
 scale = Vector2(2, 57.5)
+
+[node name="SFX" type="Node2D" parent="." unique_id=235098554]
+
+[node name="Score" type="AudioStreamPlayer2D" parent="SFX" unique_id=1718722808]
+position = Vector2(576, 0)
+stream = ExtResource("5_kiw3p")
 
 [connection signal="area_entered" from="Borders/BorderRight" to="." method="_on_border_right_area_entered"]
 [connection signal="area_entered" from="Borders/BorderLeft" to="." method="_on_border_left_area_entered"]

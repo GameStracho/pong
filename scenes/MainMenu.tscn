@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://b61yo3li5q05y"]
 
+[ext_resource type="AudioStream" uid="uid://ckoyiyn2t6lcd" path="res://sounds/menuClick.wav" id="1_yqorp"]
+
 [sub_resource type="GDScript" id="GDScript_ukcvp"]
 script/source = "extends Control
-
+@onready var clickSFX: AudioStreamPlayer2D = $ClickSFX
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,15 +16,22 @@ func _process(delta: float) -> void:
 	pass
 
 
+func _play_button_sound() -> void:
+	clickSFX.play()
+	await get_tree().create_timer(0.1).timeout # wait 100 ms
+
+
 func _on_start_button_pressed() -> void:
+	await _play_button_sound()
 	get_tree().change_scene_to_file(\"res://scenes/Game.tscn\")
 
 
 func _on_options_button_pressed() -> void:
-	pass # Replace with function body.
+	await _play_button_sound()
 
 
 func _on_exit_button_pressed() -> void:
+	await _play_button_sound()
 	get_tree().quit()
 "
 
@@ -142,6 +151,10 @@ theme_override_font_sizes/font_size = 80
 text = "PONG"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ClickSFX" type="AudioStreamPlayer2D" parent="." unique_id=1239869279]
+position = Vector2(576, 324)
+stream = ExtResource("1_yqorp")
 
 [connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
