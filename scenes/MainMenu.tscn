@@ -50,7 +50,7 @@ corner_radius_bottom_left = 20
 shadow_size = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ykhv"]
-bg_color = Color(0.35906908, 0.35906908, 0.35906908, 1)
+bg_color = Color(0.60933006, 0.6093302, 0.60932994, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -58,7 +58,7 @@ corner_radius_bottom_left = 20
 shadow_size = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wh52"]
-bg_color = Color(0.7254902, 0.7254902, 0.7254902, 0.5019608)
+bg_color = Color(0.92535293, 0.9253528, 0.9253529, 0.7411765)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -103,7 +103,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0.27450982, 0.27450982, 0.27450982, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.3741394, 0.37413922, 0.37413916, 1)
 theme_override_colors/font_hover_color = Color(0.27450982, 0.27450982, 0.27450982, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ukcvp")
