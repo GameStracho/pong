@@ -148,6 +148,7 @@ scale = Vector2(2, 57.5)
 [node name="Score" type="AudioStreamPlayer2D" parent="SFX" unique_id=1718722808]
 position = Vector2(576, 0)
 stream = ExtResource("5_kiw3p")
+bus = &"SFX"
 
 [connection signal="area_entered" from="Borders/BorderRight" to="." method="_on_border_right_area_entered"]
 [connection signal="area_entered" from="Borders/BorderLeft" to="." method="_on_border_left_area_entered"]

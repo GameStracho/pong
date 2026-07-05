@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://5vwhj5tmitd4"]
+
+[ext_resource type="AudioStream" uid="uid://ckoyiyn2t6lcd" path="res://sounds/menuClick.wav" id="1_dpnyk"]
+
+[sub_resource type="GDScript" id="GDScript_ukcvp"]
+script/source = "extends Control
+@onready var clickSFX: AudioStreamPlayer2D = $ClickSFX
+@onready var backButton: Button = $VBoxContainer/BackButton
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	backButton.grab_focus()
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func play_button_sound() -> void:
+	clickSFX.play()
+	await get_tree().create_timer(0.1).timeout # wait 100 ms
+
+func _on_exit_button_pressed() -> void:
+	await play_button_sound()
+	get_tree().quit()
+
+
+func _on_back_button_pressed() -> void:
+	await play_button_sound()
+	get_tree().change_scene_to_file(\"res://scenes/MainMenu.tscn\")
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqorp"]
+bg_color = Color(0.15686275, 0.19215687, 0.28235295, 1)
+
+[sub_resource type="GDScript" id="GDScript_sng7r"]
+resource_name = "VolumeSlider"
+script/source = "extends HSlider
+
+@export var audioBusName : String = \"Master\"
+@onready var audioBusId : int = AudioServer.get_bus_index(audioBusName)
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	self.value = db_to_linear(AudioServer.get_bus_volume_db(audioBusId))
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_value_changed(value: float) -> void:
+	AudioServer.set_bus_volume_db(audioBusId, linear_to_db(value))
+"
+
+[sub_resource type="GDScript" id="GDScript_dpnyk"]
+script/source = "extends CheckButton
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukcvp"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ykhv"]
+bg_color = Color(0.35906908, 0.35906908, 0.35906908, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wh52"]
+bg_color = Color(0.7254902, 0.7254902, 0.7254902, 0.5019608)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+
+[node name="MainMenu" type="Control" unique_id=280727792]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_ukcvp")
+
+[node name="Panel" type="Panel" parent="." unique_id=87164113]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yqorp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1807296545]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.5
+offset_top = -71.5
+offset_right = 137.5
+offset_bottom = 71.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=299331503]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=742237676]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Volume"
+
+[node name="SFXSlider" type="HSlider" parent="VBoxContainer/HBoxContainer" unique_id=149433946]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+script = SubResource("GDScript_sng7r")
+audioBusName = "SFX"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1677397190]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=1506169242]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Music  "
+
+[node name="MusicSlider" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=155467698]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+script = SubResource("GDScript_sng7r")
+audioBusName = "Music"
+
+[node name="FullscreenToggle" type="CheckButton" parent="VBoxContainer" unique_id=1656643203]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Fullscreen"
+script = SubResource("GDScript_dpnyk")
+
+[node name="BackButton" type="Button" parent="VBoxContainer" unique_id=766157358]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.27450982, 0.27450982, 0.27450982, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.27450982, 0.27450982, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ukcvp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0ykhv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2wh52")
+theme_override_styles/focus = SubResource("StyleBoxFlat_2wh52")
+text = "Back"
+
+[node name="Label" type="Label" parent="." unique_id=117473334]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -210.0
+offset_right = 80.0
+offset_bottom = -103.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9882353)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 80
+text = "OPTIONS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClickSFX" type="AudioStreamPlayer2D" parent="." unique_id=1239869279]
+position = Vector2(576, 324)
+stream = ExtResource("1_dpnyk")
+bus = &"SFX"
+
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer/SFXSlider" to="VBoxContainer/HBoxContainer/SFXSlider" method="_on_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer2/MusicSlider" to="VBoxContainer/HBoxContainer2/MusicSlider" method="_on_value_changed"]
+[connection signal="toggled" from="VBoxContainer/FullscreenToggle" to="VBoxContainer/FullscreenToggle" method="_on_toggled"]
+[connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
