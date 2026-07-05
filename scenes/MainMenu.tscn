@@ -25,12 +25,12 @@ func play_button_sound() -> void:
 
 func _on_start_button_pressed() -> void:
 	await play_button_sound()
-	get_tree().change_scene_to_file(\"res://scenes/Game.tscn\")
+	TransitionManager.change_scene(\"res://scenes/Game.tscn\")
 
 
 func _on_options_button_pressed() -> void:
 	await play_button_sound()
-	get_tree().change_scene_to_file(\"res://scenes/OptionsMenu.tscn\")
+	TransitionManager.change_scene(\"res://scenes/OptionsMenu.tscn\")
 
 
 func _on_exit_button_pressed() -> void:

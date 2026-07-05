@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://bke5sictcghq0"
 [autoload]
 
 BackgroundMusic="*uid://bbtn0ya8dk7m4"
+TransitionManager="*uid://dcf3dx7ajv2or"
 
 [display]
 
