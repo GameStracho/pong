@@ -26,10 +26,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if ((isLeftPaddle && Input.is_action_pressed(\"up\")) || (!isLeftPaddle && Input.is_action_pressed(\"ui_up\"))):
+	if ((isLeftPaddle && Input.is_action_pressed(\"left_paddle_up\")) || (!isLeftPaddle && Input.is_action_pressed(\"right_paddle_up\"))):
 		position.y -= SPEED * delta
 		
-	if ((isLeftPaddle && Input.is_action_pressed(\"down\")) || (!isLeftPaddle && Input.is_action_pressed(\"ui_down\"))):
+	if ((isLeftPaddle && Input.is_action_pressed(\"left_paddle_down\")) || (!isLeftPaddle && Input.is_action_pressed(\"right_paddle_down\"))):
 		position.y += SPEED * delta
 
 	position.y = clamp(position.y, height / 2, windowHeight - height / 2)
