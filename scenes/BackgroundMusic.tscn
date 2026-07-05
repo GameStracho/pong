@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bbtn0ya8dk7m4"]
+
+[ext_resource type="AudioStream" uid="uid://b70fxk06iy8tq" path="res://sounds/music.wav" id="1_olq4t"]
+
+[node name="BackgroundMusic" type="Node2D" unique_id=1374773560]
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1020295681]
+position = Vector2(576, 324)
+stream = ExtResource("1_olq4t")
+autoplay = true
+bus = &"Music"
